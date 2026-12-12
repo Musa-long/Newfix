@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin login</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="adminlogin">
+  <form method="post" action="/admin/login" class="auth stack">
+    <h1>Admin</h1>
+    <% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.msg %></div><% } %>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="password" type="password" required></label>
+    <button class="btn full">Enter console</button>
+  </form>
+</body></html>
