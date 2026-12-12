@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= typeof title !== 'undefined' ? title + ' · ' : '' %><%= settings.site_name %></title>
+<meta name="description" content="<%= settings.tagline %> Fixed matches with verified outcomes, released before kickoff.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<header class="nav">
+  <a class="brand" href="/"><span class="dot"></span><%= settings.site_name %></a>
+  <nav class="navlinks">
+    <% if (user) { %>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/subscribe">Plans</a>
+      <form action="/logout" method="post"><button class="linkbtn">Log out</button></form>
+    <% } else { %>
+      <a href="/login">Log in</a>
+      <a class="btn btn-sm" href="/register">Get access</a>
+    <% } %>
+  </nav>
+</header>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.msg %></div><% } %>
+<main><%- body %></main>
+<footer class="foot">
+  <div><strong><%= settings.site_name %></strong> — <%= settings.tagline %></div>
+  <div class="muted">Predictions are analysis, not guarantees. Stake responsibly.</div>
+</footer>
+</body>
+</html>
