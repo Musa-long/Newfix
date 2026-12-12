@@ -1,0 +1,11 @@
+<section class="auth">
+  <h1>Create your account</h1>
+  <p class="muted">Registration is free. Access unlocks after your first plan payment.</p>
+  <form method="post" action="/register" class="stack">
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Password<input name="password" type="password" minlength="6" required autocomplete="new-password"></label>
+    <button class="btn full">Create account</button>
+  </form>
+  <p class="muted small">Already in? <a href="/login">Log in</a></p>
+</section>
