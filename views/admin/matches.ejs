@@ -1,0 +1,25 @@
+<section class="auth wide">
+  <h1>Matches</h1>
+  <%- include('_nav') %>
+  <a class="btn" href="/admin/matches/new">+ New fixture</a>
+  <table class="table">
+    <thead><tr><th>Kickoff</th><th>Fixture</th><th>Tip</th><th>Odds</th><th>Result</th><th>Live</th><th></th></tr></thead>
+    <tbody>
+      <% matches.forEach(m => { %>
+        <tr>
+          <td class="muted small"><%= fmtDate(m.kickoff) %></td>
+          <td><b><%= m.home %> v <%= m.away %></b><div class="muted small"><%= m.league %></div></td>
+          <td><%= m.tip %></td>
+          <td><%= m.odds.toFixed(2) %></td>
+          <td><span class="badge <%= m.result %>"><%= m.result %></span></td>
+          <td><%= m.published ? 'yes' : 'no' %></td>
+          <td class="actions">
+            <a class="btn btn-sm ghost" href="/admin/matches/<%= m.id %>/edit">Edit</a>
+            <form method="post" action="/admin/matches/<%= m.id %>/delete"><button class="btn btn-sm ghost">Delete</button></form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (!matches.length) { %><tr><td colspan="7" class="muted">No fixtures yet.</td></tr><% } %>
+    </tbody>
+  </table>
+</section>
