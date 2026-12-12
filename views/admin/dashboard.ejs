@@ -1,0 +1,31 @@
+<section class="auth wide">
+  <h1>Console</h1>
+  <%- include('_nav') %>
+  <div class="stats">
+    <div><b><%= stats.users %></b><span>users</span></div>
+    <div><b><%= stats.active %></b><span>active subs</span></div>
+    <div><b><%= stats.pending %></b><span>pending payments</span></div>
+    <div><b><%= stats.matches %></b><span>fixtures</span></div>
+    <div><b>$<%= money(stats.revenue) %></b><span>approved revenue</span></div>
+  </div>
+  <h2 class="mt">Payment queue</h2>
+  <table class="table">
+    <thead><tr><th>Ref</th><th>User</th><th>Plan</th><th>Amount</th><th>Tx</th><th></th></tr></thead>
+    <tbody>
+      <% queue.forEach(p => { %>
+        <tr>
+          <td><code><%= p.tx_ref %></code></td>
+          <td><%= p.name %><div class="muted small"><%= p.email %></div></td>
+          <td><%= p.plan %></td>
+          <td>$<%= money(p.amount) %></td>
+          <td class="muted small"><%= p.note || '—' %></td>
+          <td class="actions">
+            <form method="post" action="/admin/payments/<%= p.id %>/approve"><button class="btn btn-sm">Approve</button></form>
+            <form method="post" action="/admin/payments/<%= p.id %>/reject"><button class="btn btn-sm ghost">Reject</button></form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (!queue.length) { %><tr><td colspan="6" class="muted">Queue is clear.</td></tr><% } %>
+    </tbody>
+  </table>
+</section>
