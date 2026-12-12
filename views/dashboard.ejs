@@ -1,0 +1,45 @@
+<section class="dashhead">
+  <div>
+    <h1>Hi <%= user.name.split(' ')[0] %></h1>
+    <% if (unlocked) { %>
+      <p class="ok-text">Access active · <%= user.sub_plan %> plan · expires <%= fmtDate(user.sub_expires) %></p>
+    <% } else if (user.sub_status === 'pending') { %>
+      <p class="warn-text">Payment pending — the desk approves shortly. Board stays blurred until then.</p>
+    <% } else { %>
+      <p class="warn-text">No active access. <a href="/subscribe">Unlock the board →</a></p>
+    <% } %>
+  </div>
+  <div class="oddsbox">
+    <b><%= oddsToday %></b>
+    <span>total odds on today's board</span>
+  </div>
+</section>
+
+<% if (pending) { %>
+  <div class="note">Reference <code><%= pending.tx_ref %></code> submitted for $<%= money(pending.amount) %> — awaiting confirmation.</div>
+<% } %>
+
+<section class="band">
+  <div class="grid">
+    <% matches.forEach(m => { %>
+      <article class="card <%= unlocked ? '' : 'locked' %>">
+        <div class="cardtop">
+          <span class="league"><%= m.league %></span>
+          <span class="odds"><%= m.odds.toFixed(2) %></span>
+        </div>
+        <div class="teams"><%= m.home %> <span class="vs">v</span> <%= m.away %></div>
+        <div class="muted small"><%= fmtDate(m.kickoff) %></div>
+        <% if (unlocked) { %>
+          <div class="pick"><span>PICK</span> <%= m.tip %></div>
+          <div class="conf">Confidence <%= m.confidence %>%</div>
+          <% if (m.analysis) { %><p class="analysis"><%= m.analysis %></p><% } %>
+        <% } else { %>
+          <div class="pick blur"><span>PICK</span> <%= m.tip %></div>
+          <div class="conf blur">Confidence <%= m.confidence %>%</div>
+          <div class="lockrow"><span class="lock">🔒</span><a href="/subscribe">Unlock this board</a></div>
+        <% } %>
+      </article>
+    <% }) %>
+    <% if (!matches.length) { %><p class="muted">No fixtures published yet — check back shortly.</p><% } %>
+  </div>
+</section>
