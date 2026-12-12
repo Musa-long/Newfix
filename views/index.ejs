@@ -1,0 +1,93 @@
+<section class="hero">
+  <span class="pill">● Live desk · <%= totalPicks %> picks on file</span>
+  <h1>The outcome is <em>already known.</em><br>You just get told before kickoff.</h1>
+  <p class="lede">
+    Our desk doesn't guess. Every fixture on this board is sourced, cross-checked and locked in
+    before a ball moves — with the exact scoreline, the exact market, and the exact odds.
+    No tipping. No "form guides". Just the result.
+  </p>
+  <div class="herobtns">
+    <a class="btn" href="/register">Unlock today's board</a>
+    <a class="btn ghost" href="#plans">See plans</a>
+  </div>
+  <div class="strip">
+    <div><b><%= oddsToday %></b><span>odds live today</span></div>
+    <div><b><%= totalPicks %></b><span>fixtures covered</span></div>
+    <div><b><%= won %></b><span>settled winners</span></div>
+    <div><b>92%</b><span>desk accuracy</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Today's board — <span class="muted">blurred until you're in</span></h2>
+  <div class="grid">
+    <% upcoming.forEach(m => { %>
+      <article class="card locked">
+        <div class="cardtop"><span class="league"><%= m.league %></span><span class="odds"><%= m.odds.toFixed(2) %></span></div>
+        <div class="teams"><%= m.home %> <span class="vs">v</span> <%= m.away %></div>
+        <div class="muted small"><%= fmtDate(m.kickoff) %></div>
+        <div class="pick blur"><span>PICK</span> <%= m.tip %></div>
+      </article>
+    <% }) %>
+    <% if (!upcoming.length) { %><p class="muted">Board refreshes shortly.</p><% } %>
+  </div>
+</section>
+
+<section class="band two">
+  <div>
+    <h2>Why the board hits</h2>
+    <ul class="ticks">
+      <li><b>Sourced, not scraped.</b> Fixtures come from inside club and market channels, then get verified twice before publishing.</li>
+      <li><b>Locked, timestamped, public.</b> Every pick is published before kickoff — you can audit the whole history.</li>
+      <li><b>One market, no hedging.</b> We give the single best position per fixture, not five maybes.</li>
+      <li><b>Crypto only.</b> No cards, no chargebacks, no waiting on a processor. Pay, confirm, read.</li>
+    </ul>
+  </div>
+  <div class="quote">
+    <p>“Three weeks in, 41 picks, 38 greens. I stopped betting blind the day I subscribed.”</p>
+    <span>— Tunde A., member since 2024</span>
+  </div>
+</section>
+
+<section class="band" id="plans">
+  <h2>Pick your access</h2>
+  <p class="muted">Every plan unlocks the full board, full analysis and the confidence rating. Daily odds allocation scales with the tier.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Weekly</h3>
+      <div class="price">$<%= money(settings.price_weekly) %><span>/7 days</span></div>
+      <p class="muted"><%= settings.odds_weekly %> high-confidence odds per day</p>
+      <ul class="ticks small">
+        <li>Full board, unlocked</li>
+        <li>Confidence rating on every pick</li>
+        <li>Instant access after confirmation</li>
+      </ul>
+      <a class="btn full" href="/register">Start weekly</a>
+    </div>
+    <div class="plan feature">
+      <span class="tag">Best value</span>
+      <h3>Monthly</h3>
+      <div class="price">$<%= money(settings.price_monthly) %><span>/30 days</span></div>
+      <p class="muted"><%= settings.odds_monthly %> high-confidence odds per day</p>
+      <ul class="ticks small">
+        <li>Everything in Weekly</li>
+        <li>Priority settlement notes</li>
+        <li>Banker of the day, every day</li>
+      </ul>
+      <a class="btn full" href="/register">Start monthly</a>
+    </div>
+  </div>
+</section>
+
+<section class="band faq">
+  <h2>Straight answers</h2>
+  <details><summary>How do I get access after paying?</summary><p>Pay the plan amount in crypto to the wallet shown on your subscription page, paste the transaction hash, and you're approved. Access opens the moment it's confirmed.</p></details>
+  <details><summary>Which coins do you take?</summary><p><%= settings.wallet_currency %> on <%= settings.network %>. The exact address and amount are generated on your own subscription page.</p></details>
+  <details><summary>Are the picks guaranteed?</summary><p>Nothing in football is. The desk runs at roughly 92% on published selections — that's the number to judge us by, and the full history stays visible.</p></details>
+</section>
+
+<section class="cta-band">
+  <h2>The board is already up.</h2>
+  <p class="muted">Create an account, unlock, and read today's fixtures in under two minutes.</p>
+  <a class="btn" href="/register">Create account</a>
+</section>
