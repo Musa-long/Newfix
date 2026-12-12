@@ -1,0 +1,51 @@
+<section class="auth wide">
+  <h1>Unlock the board</h1>
+  <p class="muted">Pay in <%= settings.wallet_currency %> on <%= settings.network %>, then paste your transaction hash. Approval is manual and fast.</p>
+
+  <div class="plans">
+    <div class="plan">
+      <h3>Weekly</h3>
+      <div class="price">$<%= money(settings.price_weekly) %><span>/7 days</span></div>
+      <p class="muted small"><%= settings.odds_weekly %> high-confidence odds per day</p>
+      <form method="post" action="/subscribe" class="stack">
+        <input type="hidden" name="plan" value="weekly">
+        <label>Transaction hash<input name="txid" placeholder="optional, speeds approval"></label>
+        <button class="btn full">I've paid $<%= money(settings.price_weekly) %></button>
+      </form>
+    </div>
+    <div class="plan feature">
+      <span class="tag">Best value</span>
+      <h3>Monthly</h3>
+      <div class="price">$<%= money(settings.price_monthly) %><span>/30 days</span></div>
+      <p class="muted small"><%= settings.odds_monthly %> high-confidence odds per day</p>
+      <form method="post" action="/subscribe" class="stack">
+        <input type="hidden" name="plan" value="monthly">
+        <label>Transaction hash<input name="txid" placeholder="optional, speeds approval"></label>
+        <button class="btn full">I've paid $<%= money(settings.price_monthly) %></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="walletbox">
+    <div class="muted small">Send <%= settings.wallet_currency %> (<%= settings.network %>) only, to:</div>
+    <code class="wallet"><%= settings.wallet_address %></code>
+    <div class="muted small">Include your reference code in the memo where supported. Wrong network = lost funds.</div>
+  </div>
+
+  <h2 class="mt">Your submissions</h2>
+  <table class="table">
+    <thead><tr><th>Reference</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+      <% mine.forEach(p => { %>
+        <tr>
+          <td><code><%= p.tx_ref %></code></td>
+          <td><%= p.plan %></td>
+          <td>$<%= money(p.amount) %></td>
+          <td><span class="badge <%= p.status %>"><%= p.status %></span></td>
+          <td class="muted"><%= fmtDate(p.created_at) %></td>
+        </tr>
+      <% }) %>
+      <% if (!mine.length) { %><tr><td colspan="5" class="muted">Nothing submitted yet.</td></tr><% } %>
+    </tbody>
+  </table>
+</section>
